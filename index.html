@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Disney+ Hotstar UI Clone</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+    body, input, button, select {
+      font-family: 'Inter', sans-serif;
+    }
+    /* Customize scrollbar for horizontal sections */
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-hide {
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;  /* Firefox */
+    }
+    /* Header links style */
+    nav a {
+      transition: color 0.3s ease;
+    }
+    nav a:hover {
+      color: #22d3ee; /* cyan-400 */
+    }
+    /* Search input minimal style */
+    #searchInput {
+      background-color: transparent;
+      color: white;
+      border: none;
+      outline: none;
+      padding-left: 0.5rem;
+      font-size: 0.9rem;
+    }
+    #searchInput::placeholder {
+      color: #ccc;
+    }
+    /* Category Titles */
+    .category-title {
+      font-weight: 600;
+      font-size: 1.125rem; /* text-lg */
+      margin-bottom: 0.75rem;
+      color: #e5e7eb; /* gray-200 */
+    }
+    /* Video cards overlay */
+    .video-card {
+      position: relative;
+      border-radius: 0.375rem; /* rounded-md */
+      overflow: hidden;
+      background-color: #111827;
+      flex-shrink: 0;
+      width: 14rem;
+      cursor: pointer;
+      box-shadow: 0 2px 15px rgb(0 0 0 / 0.5);
+      transition: transform 0.3s ease;
+    }
+    .video-card:hover {
+      transform: scale(1.05);
+      z-index: 10;
+      box-shadow: 0 10px 25px rgb(0 0 0 / 0.8);
+    }
+    .video-thumb {
+      width: 100%;
+      height: 8rem;
+      object-fit: cover;
+      display: block;
+    }
+    .video-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.85));
+      color: white;
+      padding: 0.35rem 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .video-overlay span.duration {
+      font-size: 0.75rem;
+      background-color: rgba(0,0,0,0.6);
+      padding: 0.1rem 0.3rem;
+      border-radius: 0.25rem;
+    }
+    /* Next/Prev buttons for scroll sections */
+    .scroll-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.6);
+      border: none;
+      padding: 0.6rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s ease;
+    }
+    .scroll-btn:hover {
+      background: rgba(0,0,0,0.9);
+    }
+    .scroll-btn.left {
+      left: 0.25rem;
+    }
+    .scroll-btn.right {
+      right: 0.25rem;
+    }
+  </style>
+</head>
+<body class="bg-[#0D111B] text-white min-h-screen">
+
+  <!-- Header -->
+  <header class="flex items-center justify-between px-6 py-3 border-b border-gray-800 sticky top-0 z-20 bg-[#0D111B]">
+    <div class="flex items-center space-x-6">
+      <button aria-label="Menu" class="block md:hidden focus:outline-none focus:ring-2 focus:ring-cyan-400 rounded">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+      <a href="#" class="flex items-center space-x-2">
+        <span class="text-white font-bold text-xl select-none">Disney+ Hotstar</span>
+      </a>
+      <nav class="hidden md:flex space-x-6 text-gray-300 text-sm font-medium select-none">
+        <a href="#" class="hover:text-cyan-400">Series</a>
+        <a href="#" class="hover:text-cyan-400">Movies</a>
+        <a href="#" class="hover:text-cyan-400">Disney+</a>
+        <a href="#" class="hover:text-cyan-400">Local</a>
+        <a href="#" class="hover:text-yellow-400 font-semibold">KIDS</a>
+      </nav>
+    </div>
+    <div class="flex items-center space-x-4">
+      <div class="relative text-gray-400">
+        <input id="searchInput" type="text" placeholder="Search" aria-label="Search" class="pl-8 pr-3 py-1 rounded bg-[#141C2E] focus:ring-2 focus:ring-cyan-400 focus:outline-none" />
+        <svg xmlns="http://www.w3.org/2000/svg" class="absolute left-2 top-1/2 transform -translate-y-1/2 h-5 w-5 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      </div>
+      <button class="bg-cyan-600 hover:bg-cyan-700 px-4 py-1.5 rounded font-semibold text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-cyan-400">SUBSCRIBE</button>
+      <select aria-label="Language selection" class="bg-[#141C2E] border border-gray-600 rounded px-2 py-1 text-sm cursor-pointer text-white focus:outline-none focus:ring-2 focus:ring-cyan-400">
+        <option selected>English</option>
+        <option>Malay</option>
+        <option>Hindi</option>
+        <option>Tamil</option>
+      </select>
+      <button class="text-sm font-semibold hover:text-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400">LOGIN</button>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main class="p-6 space-y-10">
+
+    <!-- Category: Coming Soon -->
+    <section class="relative">
+      <h2 class="category-title">Coming Soon</h2>
+      <div class="flex overflow-x-auto scrollbar-hide space-x-5">
+        <!-- Video Card: Coming Soon (Example 7 cards shown in screenshot) -->
+        <div class="video-card" tabindex="0" aria-label="Zombitopia Trailer, 1 minute">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/69006ff0-85f0-4828-85f4-498d952ab805.png" alt="Movie poster showing multiple characters in Zombitopia" class="video-thumb" />
+          <div class="video-overlay">
+            <span>▶</span>
+            <span class="duration">1 min</span>
+          </div>
+          <div class="px-2 py-1 text-white font-semibold text-sm bg-gradient-to-t from-black to-transparent absolute bottom-0 left-0 right-0">Zombitopia - Trailer</div>
+        </div>
+        <div class="video-card" tabindex="0" aria-label="Loki Trailer, 2 minutes">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f18a8617-ecb4-4f93-ac96-89eb2cd64297.png" alt="Movie poster featuring Loki character from Marvel series" class="video-thumb" />
+          <div class="video-overlay">
+            <span>▶</span>
+            <span class="duration">2 min</span>
+          </div>
+          <div class="px-2 py-1 text-white font-semibold text-sm bg-gradient-to-t from-black to-transparent absolute bottom-0 left-0 right-0">Loki - Trailer</div>
+        </div>
+        <div class="video-card" tabindex="0" aria-label="Raya and the Last Dragon Trailer, 1 minute">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1cb02669-4eea-4f0c-9073-18018e20bc5f.png" alt="Movie poster showing characters from Raya and the Last Dragon" class="video-thumb" />
+          <div class="video-overlay">
+            <span>▶</span>
+            <span class="duration">1 min</span>
+          </div>
+          <div class="px-2 py-1 text-white font-semibold text-sm bg-gradient-to-t from-black to-transparent absolute bottom-0 left-0 right-0">Raya and the Last Dragon - Trailer</div>
+        </div>
+        <div class="video-card" tabindex="0" aria-label="Luca Trailer, 2 minutes">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/40f81f5d-de63-46d4-9465-9f9db76db80b.png" alt="Movie poster showing Luca character swimming in ocean" class="video-thumb" />
+          <div class="video-overlay">
+            <span>▶</span>
+            <span class="duration">2 min</span>
+          </div>
+          <div class="px-2 py-1 text-white font-semibold text-sm bg-gradient-to-t from-black to-transparent absolute bottom-0 left-0 right-0">Luca - Trailer</div>
+        </div>
+        <div class="video-card" tabindex="0" aria-label="Number 1 Trailer, 36 seconds">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/cddf8951-0ef2-49d8-9af8-febbc2af82bf.png" alt="Movie poster with group of people on bright pink background for Number 1 series" class="video-thumb" />
+          <div class="video-overlay">
+            <span>▶</span>
+            <span class="duration">36 sec</span>
+          </div>
+          <div class="px-2 py-1 text-white font-semibold text-sm bg-gradient-to-t from-black to-transparent absolute bottom-0 left-0 right-0">Number 1 - Trailer</div>
+        </div>
+        <div class="video-card" tabindex="0" aria-label="Wifi Sebelah Rumah Trailer, 1 minute">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1a5944ee-8b6c-44fe-96cf-91ca74cdcc38.png" alt="Movie poster showing two people talking in a home setting for Wifi Sebelah Rumah" class="video-thumb" />
+          <div class="video-overlay">
+            <span>▶</span>
+            <span class="duration">1 min</span>
+          </div>
+          <div class="px-2 py-1 text-white font-semibold text-sm bg-gradient-to-t from-black to-transparent absolute bottom-0 left-0 right-0">Wifi Sebelah Rumah - Trailer</div>
+        </div>
+        <div class="video-card" tabindex="0" aria-label="Placeholder Trailer">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8210699e-519c-474b-88bf-2751edf22c73.png" alt="Generic placeholder movie poster for upcoming content" class="video-thumb" />
+          <div class="video-overlay">
+            <span>▶</span>
+          </div>
+          <div class="px-2 py-1 text-white font-semibold text-sm bg-gradient-to-t from-black to-transparent absolute bottom-0 left-0 right-0">Trailer Coming Soon</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category: Made in Malaysia -->
+    <section class="relative">
+      <h2 class="category-title">Made in Malaysia</h2>
+      <div class="flex overflow-x-auto scrollbar-hide space-x-5">
+        <!-- 9 cards as per screenshot -->
+        <div class="video-card" tabindex="0" aria-label="Semanis Senyumanmu movie poster">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c210d2e5-c500-45f7-978d-3ae50e545d95.png" alt="Movie poster with pink background showing couple standing on a cake titled Semanis Senyumanmu" class="video-thumb" style="height: 9.5rem;"/>
+        </div>
+        <div class="video-card" tabindex="0" aria-label="J2 Retribusi movie poster">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/02fef383-3901-4495-9a39-792298732785.png" alt="Movie poster with blue and dark tones featuring a man, titled J2 Retribusi" class="video-thumb" style="height: 9.5rem;"/>
+        </div>
+        <div class="video-card" tabindex="0" aria-label="Ejen Ali movie poster">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/18e02439-9417-4f45-b2a0-3543fe55e196.png" alt="Animated movie poster featuring Ejen Ali characters" class="video-thumb" style="height: 9.5rem;"/>
+        </div>
+        <div class="video-card" tabindex="0" aria-label="Malaysia movie poster with two men in room">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2a2cb4cd-d7d3-4453-be0f-26835ff7eea1.png" alt="Photo poster showing two men in a warmly lit room" class="video-thumb" style="height: 9.5rem;"/>
+        </div>
+        <div class="video-card" tabindex="0" aria-label="Vedigundu Pasangge movie poster with couple wearing sunglasses">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f35b5ea6-c7f6-4bb2-ba48-781f0a7fde20.png" alt="Bright yellow background movie poster with a man and woman wearing sunglasses" class="video-thumb" style="height: 9.5rem;"/>
+        </div>
+        <div class="video-card" tabindex="0" aria-label="Single Perlah Lama movie poster with couple sitting">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/21786bc7-3736-4e26-87b8-8fe09ea8fcad.png" alt="Light blue poster with couple smiling, titled Single Perlah Lama" class="video-thumb" style="height: 9.5rem;"/>
+        </div>
+        <div class="video-card" tabindex="0" aria-label="Disney Mickey Mouse musical poster">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f799a031-6d52-4231-8f26-881b7401dfe3.png" alt="Bright pink Disney Mickey Mouse themed musical group poster" class="video-thumb" style="height: 9.5rem;"/>
+        </div>
+        <div class="video-card" tabindex="0" aria-label="Kekasih Hati Mr Bodyguard poster with man and woman">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e6e9dbc2-820d-4607-be95-5df8ce4ee4a1.png" alt="Dark blue poster featuring a man and woman titled Kekasih Hati Mr Bodyguard" class="video-thumb" style="height: 9.5rem;"/>
+        </div>
+        <div class="video-card" tabindex="0" aria-label="Malaysian movie poster showing elderly man">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c6c117e1-2323-42a0-9e3a-5a94f73aa014.png" alt="Orange themed poster showing an elderly man and woman in traditional setting" class="video-thumb" style="height: 9.5rem;"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category: Disney+ Originals -->
+    <section class="relative">
+      <h2 class="category-title">Disney+ Originals</h2>
+      <div class="flex overflow-x-auto scrollbar-hide space-x-5">
+        <!-- 8 cards in screenshot row, only 8 for example -->
+        <div class="video-card" tabindex="0" aria-label="Captain America movie poster">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/dd9c6250-b2be-442d-b696-d04d6834eff2.png" alt="Dark movie poster featuring Captain America and allies" class="video-thumb" style="height: 8.5rem;"/>
+        </div>
+        <div class="video-card" tabindex="0" aria-label="Black and white sci-fi movie poster">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6e36cafc-3fd0-4bbd-9156-97d036e7815f.png" alt="Black and white sci-fi drama movie poster" class="video-thumb" style="height: 8.5rem;"/>
+        </div>
+        <div class="video-card" tabindex="0" aria-label="Friends TV show poster">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bfa168c1-51bf-40ed-9d38-710dda906fd1.png" alt="Bright TV show poster with group of friends" class="video-thumb" style="height: 8.5rem;"/>
+        </div>
+        <div class="video-card" tabindex="0" aria-label="The Mandalorian poster">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/85a6e245-e4e0-4e30-b041-9db6d6fb2198.png" alt="The Mandalorian sci-fi movie poster with lone character" class="video-thumb" style="height: 8.5rem;"/>
+        </div>
+        <div class="video-card" tabindex="0" aria-label="American Eid movie poster Disney Launchpad">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/38a55e21-04dd-48ae-98b0-ee0ce2b993e8.png" alt="Movie poster of young girl looking hopeful titled American Eid" class="video-thumb" style="height: 8.5rem;"/>
+        </div>
+        <div class="video-card" tabindex="0" aria-label="22 vs Earth Pixar movie poster">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0cd098c7-0429-4656-a621-ac31087ef3ab.png" alt="Colorful Pixar poster showing earth and characters" class="video-thumb" style="height: 8.5rem;"/>
+        </div>
+        <div class="video-card" tabindex="0" aria-label="Dinner is Served Disney Launchpad movie poster">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/dd2d284e-c8a4-4beb-b851-bb49eb18bcc4.png" alt="Elegant dark dinner themed movie poster titled Dinner is Served" class="video-thumb" style="height: 8.5rem;"/>
+        </div>
+        <div class="video-card" tabindex="0" aria-label="Star Wars themed action movie poster">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c1b80b9a-705e-47a0-b5d4-8850122e3c1a.png" alt="Action packed Star Wars themed movie poster with warriors" class="video-thumb" style="height: 8.5rem;"/>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
